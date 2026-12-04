@@ -190,10 +190,10 @@ a {
 
 .logo {
     display: block;
-    aspect-ratio: 1040 / 523;
+    aspect-ratio: 1;
     background: var(--text);
-    -webkit-mask: url("../media/fox-running.svg") center / contain no-repeat;
-    mask: url("../media/fox-running.svg") center / contain no-repeat;
+    -webkit-mask: url("../media/logo/clear/favicon-white-1024.png") center / contain no-repeat;
+    mask: url("../media/logo/clear/favicon-white-1024.png") center / contain no-repeat;
 }
 
 .navbar-logo {
@@ -2488,7 +2488,7 @@ html body :is(h1, h2, h3, h4, h5, h6, .docs-toc-title) {
     isolation: isolate;
     background:
         linear-gradient(var(--sidebar-tint), var(--sidebar-tint)),
-        url("../media/cta-blur.webp") 0 0 / 100vw 100vh no-repeat var(--card);
+        url("../media/base-blur.webp") 0 0 / 100vw 100vh no-repeat var(--card);
 }
 
 .docs-page-nav .search {

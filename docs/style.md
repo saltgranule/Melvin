@@ -22,7 +22,7 @@ The same settings can be changed from the dashboard on the website, under Modify
 |------|--------------|
 | Font | Sakura, Jellybean, Modern, Medieval, 8Bit, Vampyre, GG Sans, Tempo, Monkey Bars, Mainframe, Headbang, or Journal. Defaults to Tempo. |
 | Effect | Solid, Gradient, Neon, Toon, Pop, Prism, or Gummy. Defaults to Solid. |
-| Colors | One hex color like `DC7A52`, or up to five joined by dashes like `DC7A52-FFFFFF`. Defaults to `DC7A52`, Melvin's orange. With Prism, Gradient, and Gummy, up to five colors can be used. With any other effect, only the first color is used. |
+| Colors | One hex color like `F5AA60`, or up to five joined by dashes like `F5AA60-FFFFFF`. Defaults to `F5AA60`, Melvin's orange. With Prism, Gradient, and Gummy, up to five colors can be used. With any other effect, only the first color is used. |
 
 Changes made in Discord apply straight away. Changes made on the dashboard apply within about 15 seconds. If Discord doesn't accept a change, it's retried automatically.
 

@@ -69,10 +69,10 @@ MODULE = Module(
         Setting(
             "colors",
             "Colors",
-            "One hex color, or up to five joined by dashes for Prism, Gradient, and Gummy, eg. DC7A52-FFFFFF.",
+            "One hex color, or up to five joined by dashes for Prism, Gradient, and Gummy, eg. F5AA60-FFFFFF.",
             "color",
             default=DEFAULT_COLOR,
-            placeholder="DC7A52-FFFFFF",
+            placeholder="F5AA60-FFFFFF",
             group="Appearance",
         ),
     ),

@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = ROOT / "data"
 
 # colors
-PRIMARY = "#dc7a52"
+PRIMARY = "#f5aa60"
 SECONDARY = "#7EA861"  # green
 TERTIARY = "#E86461"  # red
 QUATERNARY = "#ffffff"  # white

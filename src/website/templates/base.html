@@ -9,12 +9,9 @@
     <meta name="color-scheme" content="light dark">
     <title>Melvin</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='media/logo/clear/favicon-black-16.png') }}" media="(prefers-color-scheme: light)">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='media/logo/clear/favicon-black-32.png') }}" media="(prefers-color-scheme: light)">
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='media/logo/clear/favicon-black-48.png') }}" media="(prefers-color-scheme: light)">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='media/logo/clear/favicon-white-16.png') }}" media="(prefers-color-scheme: dark)">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='media/logo/clear/favicon-white-32.png') }}" media="(prefers-color-scheme: dark)">
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='media/logo/clear/favicon-white-48.png') }}" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='media/logo/icon-16.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='media/logo/icon-32.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='media/logo/icon-48.png') }}">
     <style>
         :root {
             --primary: {{ theme.primary }};
@@ -60,10 +57,7 @@
             </div>
         </details>
         <a href="/" class="navbar-brand">
-            <picture>
-                <source srcset="{{ url_for('static', filename='media/logo/clear/favicon-white-32.png') }} 1x, {{ url_for('static', filename='media/logo/clear/favicon-white-64.png') }} 2x, {{ url_for('static', filename='media/logo/clear/favicon-white-128.png') }} 4x" media="(prefers-color-scheme: dark)">
-                <img src="{{ url_for('static', filename='media/logo/clear/favicon-black-32.png') }}" srcset="{{ url_for('static', filename='media/logo/clear/favicon-black-32.png') }} 1x, {{ url_for('static', filename='media/logo/clear/favicon-black-64.png') }} 2x, {{ url_for('static', filename='media/logo/clear/favicon-black-128.png') }} 4x" width="32" height="32" alt="Melvin" class="navbar-logo">
-            </picture>
+            <img src="{{ url_for('static', filename='media/logo/icon-32.png') }}" srcset="{{ url_for('static', filename='media/logo/icon-32.png') }} 1x, {{ url_for('static', filename='media/logo/icon-64.png') }} 2x, {{ url_for('static', filename='media/logo/icon-128.png') }} 4x" width="32" height="32" alt="Melvin" class="navbar-logo">
         </a>
         <div class="navbar-links">
             <details class="nav-menu">

@@ -50,6 +50,7 @@ app.config.update(
 app.register_blueprint(dashboard.bp)
 
 DOCS_DIR = ROOT / "docs"
+FOX_DIR = ROOT / "src" / "website" / "static" / "media" / "fox"
 LEGAL_DIR = ROOT / "legal"
 BOT_STATS_FILE = DATA_DIR / "bot_stats.json"
 
@@ -127,8 +128,16 @@ def inject_globals() -> dict:
         "module_search": get_module_search,
         "recent_articles": lambda: articles.all_articles()[:4],
         "site_banner": site_banner.load(),
+        "random_fox": random_fox,
         "sticky_note": STICKY_NOTE,
     }
+
+
+def random_fox() -> str | None:
+    photos = [path.name for path in FOX_DIR.glob("*.jpg")]
+    if not photos:
+        return None
+    return url_for("static", filename=f"media/fox/{secrets.choice(photos)}")
 
 
 def _github_get(path: str) -> dict | list:

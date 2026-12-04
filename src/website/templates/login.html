@@ -7,7 +7,10 @@
 {% block content %}
 {% set legal = {"visible": false} %}
 <section class="home-cta">
-    <img src="{{ url_for('static', filename='media/cta.webp') }}" alt="" class="home-cta-image" width="3840" height="2560" fetchpriority="high">
+    {% set fox = random_fox() %}
+    {% if fox %}
+    <img src="{{ fox }}" alt="" class="home-cta-image" fetchpriority="high">
+    {% endif %}
     <div class="home-cta-panel">
         <h1 class="login-title">neat 'n tidy community managed Discord bot</h1>
 
