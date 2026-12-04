@@ -1,0 +1,29 @@
+{% set icons = {
+    "check-circle": "&#xE930;",
+    "warning-circle": "&#xE783;",
+    "arrow-square-out": "&#xE8A7;",
+    "magnifying-glass": "&#xE721;",
+    "info": "&#xE946;",
+    "caret-down": "&#xE011;",
+    "x": "&#xE711;",
+    "arrow-left": "&#xE72B;",
+    "align-center": "&#xE8E3;",
+    "message": "&#xE8BD;",
+    "menu": "&#xE700;",
+    "contact": "&#xE77B;",
+    "settings": "&#xE713;",
+    "chart": "&#xE9D2;",
+    "forward": "&#xE72A;",
+    "bold": "&#xE8DD;",
+    "italic": "&#xE8DB;",
+    "underline": "&#xE8DC;",
+    "list": "&#xE8FD;",
+    "more": "&#xE712;",
+    "add": "&#xE710;",
+    "home": "&#xE80F;",
+    "caret-right": "&#xE76C;",
+} %}
+
+{% macro icon(name, size=16, class="btn-icon") -%}
+<span class="icon icon-{{ name }} {{ class }}" style="--icon-size: {{ size }}px" data-glyph="{{ icons[name] | safe }}" aria-hidden="true"></span>
+{%- endmacro %}

@@ -6,22 +6,22 @@ Each module is a single cog file. The cog declares the module with a `MODULE` at
 
 | File | What it does |
 |------|--------------|
-| `cogs/<key>.py` | The cog, and its `MODULE`, with the label, description, and settings. |
-| `module_registry.py` | Finds every `MODULE` in `cogs/`, and lists the files the bot loads. |
-| `module_settings.py` | Stores whether each module is on or off per guild. |
-| `module_config.py` | Checks setting values and stores them per guild. |
-| `ui/config.py` | The settings card every `/<module> config` command replies with. |
-| `dashboard.py` | The website dashboard, built from the files above. |
+| `src/bot/cogs/<key>.py` | The cog, and its `MODULE`, with the label, description, and settings. |
+| `src/core/module_registry.py` | Finds every `MODULE` in `src/bot/cogs/`, and lists the files the bot loads. |
+| `src/core/module_settings.py` | Stores whether each module is on or off per guild. |
+| `src/core/module_config.py` | Checks setting values and stores them per guild. |
+| `src/bot/ui/config.py` | The settings card every `/<module> config` command replies with. |
+| `src/website/dashboard.py` | The website dashboard, built from the files above. |
 
-Every file in `cogs/` is loaded when the bot starts, except files whose name starts with an underscore, like `_template.py`. Files without a `setup` function are also skipped.
+Every file in `src/bot/cogs/` is loaded when the bot starts, except files whose name starts with an underscore, like `_template.py`. Files without a `setup` function are also skipped.
 
 The bot and the website both read and write the same database at `data/modules.db`. The bot caches it and re-reads it every 10 seconds, so a change made on the dashboard reaches the bot within that time.
 
 ## Using the template
-`cogs/_template.py` is a blank module that includes everything below: the `MODULE`, the GroupCog, the server only decorators, a config command, a listener that checks the module, and cleanup for when Melvin leaves a guild. It isn't loaded, since its name starts with an underscore.
+`src/bot/cogs/_template.py` is a blank module that includes everything below: the `MODULE`, the GroupCog, the server only decorators, a config command, a listener that checks the module, and cleanup for when Melvin leaves a guild. It isn't loaded, since its name starts with an underscore.
 To start a new module:
 
-1. Copy it to `cogs/<key>.py`, without the underscore.
+1. Copy it to `src/bot/cogs/<key>.py`, without the underscore.
 2. Replace `template` with the new key.
 3. Fill in `MODULE`.
 4. Restart the bot.
@@ -82,7 +82,7 @@ Listeners that clean up after the bot leaves a guild, like `on_guild_remove`, sh
 A module with no commands, like Server Stats, uses a plain `commands.Cog` instead, named after its module key. A GroupCog with no commands would show up in Discord as a command that does nothing. Its listeners still check `is_enabled` like any other module.
 
 **Where commands can be used**
-Every command works in servers, in DMs, and when Melvin is added to someone's account as a user app, unless it says otherwise. That's set once for the whole bot in `main.py`.
+Every command works in servers, in DMs, and when Melvin is added to someone's account as a user app, unless it says otherwise. That's set once for the whole bot in `src/bot/main.py`.
 Commands that only make sense in a server, like moderation or welcome messages, should say so with these two decorators on the cog class, or on the command if it isn't in a group. Discord only reads them on top level commands and groups, so they do nothing on subcommands.
 
 ```python
@@ -95,7 +95,7 @@ class ModCog(
 ):
 ```
 
-Don't use `app_commands.guild_only` for this. The bot wide setting in `main.py` overrides it, so the commands would still show up in DMs.
+Don't use `app_commands.guild_only` for this. The bot wide setting in `src/bot/main.py` overrides it, so the commands would still show up in DMs.
 
 **What isn't a module**
 Commands outside a group, like `/help`, `/latency`, and `/melvin`, can't be turned off. Neither can the stats and private cogs, since they don't declare a `MODULE`.
@@ -104,7 +104,7 @@ Commands outside a group, like `/help`, `/latency`, and `/melvin`, can't be turn
 The website imports each cog file to read its `MODULE`, without loading the cog or connecting to Discord. Anything that needs the bot, a token, or an API key should be in `__init__` or `cog_load`, not at the top level of the file. Constants and imports at the top level are fine.
 
 ## Making a module configurable
-A configurable module gets a `/<module> config` command and a Config button on its dashboard card. Both are built from the same list of settings, so each setting is only defined once.
+A configurable module gets a `/<module> config` command and a Modify button on its dashboard card. Both are built from the same list of settings, so each setting is only defined once.
 
 **1. Add settings to MODULE**
 Add a `settings` tuple to `MODULE`, in the order the settings should appear.
@@ -204,7 +204,7 @@ MODULE = Module(
 )
 ```
 
-Values are checked the same way on both sides by `clean_value`, so a value that's rejected in Discord is also rejected on the dashboard. If a setting needs a kind that isn't listed, add it to `clean_value`, `ui/config.py`, and the field markup in `templates/dashboard_config.html`.
+Values are checked the same way on both sides by `clean_value`, so a value that's rejected in Discord is also rejected on the dashboard. If a setting needs a kind that isn't listed, add it to `clean_value`, `src/bot/ui/config.py`, and the field markup in `src/website/templates/dashboard_config.html`.
 
 **2. Add the config command**
 Every config command looks the same. Keep the name `config`, keep the Manage Server check, and reply through `open_config`.
@@ -222,7 +222,7 @@ async def config(self, interaction: discord.Interaction) -> None:
     await open_config(interaction, "thanks")
 ```
 
-Errors are handled globally in `main.py` (`MelvinTree.on_error`), so the cog doesn't need its own handler. A missing permission replies with `You do not have permission to do this.`, and a missing bot permission names what Melvin needs.
+Errors are handled globally in `src/bot/main.py` (`MelvinTree.on_error`), so the cog doesn't need its own handler. A missing permission replies with `You do not have permission to do this.`, and a missing bot permission names what Melvin needs.
 
 **3. Read the settings**
 Read settings wherever the cog needs them. Values come back as text, or None when a setting has no value and no default, so turn ids and numbers into the right type first. The thanks cog reads both of its settings before crediting a thank.
@@ -288,7 +288,7 @@ Each command's heading is its full path, the same as it's typed in Discord. The 
 
 Commands in a subgroup go under a heading for the subgroup, like `## /mod role`, followed by a sentence on what it covers. Anything that isn't a command, like Storage or the thanks trigger phrases, gets a plain heading instead.
 
-The links are built by `docs_url` in `ui/views.py`, from the website address in `globals.py`. Cogs whose commands are only for developers, like private, are listed in `HIDDEN_COGS` there, so `/help` leaves them out.
+The links are built by `docs_url` in `src/bot/ui/views.py`, from the website address in `src/core/globals.py`. Cogs whose commands are only for developers, like private, are listed in `HIDDEN_COGS` there, so `/help` leaves them out.
 
 **Under each heading**
 Start with the command's description, then add these sections in order, leaving out any that don't apply.
@@ -307,7 +307,7 @@ Start with the command's description, then add these sections in order, leaving 
 ## Adding a dashboard section
 Server pages have a sidebar of sections, which only has Modules for now. To add one:
 
-1. Add the page's endpoint and label to `GUILD_SECTIONS` in `dashboard.py`. Modules is listed as `("dashboard.modules", "Modules")`.
+1. Add the page's endpoint and label to `GUILD_SECTIONS` in `src/website/dashboard.py`. Modules is listed as `("dashboard.modules", "Modules")`.
 2. Add a route under `/<int:guild_id>/`. Load the user's servers with `manageable_guilds()`, find the server with `_find_guild`, and reply with a 404 if it isn't there, so the page never reveals servers the user can't manage.
 3. Pass `sections=_sidebar(guild_id, ...)` with the page's endpoint to the template, and include `_dashboard_sidebar.html` in it, like `dashboard_guild.html` does.
 
@@ -319,7 +319,7 @@ A single on or off choice saves the moment it's clicked, like the switches on th
 Anything else is a form with a Save changes button, like the config pages. Every field is checked before anything is saved, and if any of them are wrong, nothing is saved and each problem is shown under its field.
 
 **Banners**
-Status messages use the banner macro in `templates/_banner.html`, so they look the same everywhere. Import it at the top of the template, then call it with a kind and a message.
+Status messages use the banner macro in `src/website/templates/_banner.html`, so they look the same everywhere. Import it at the top of the template, then call it with a kind and a message.
 
 ```jinja
 {% from "_banner.html" import banner %}
@@ -327,17 +327,17 @@ Status messages use the banner macro in `templates/_banner.html`, so they look t
 {{ banner("success", "Saved. Changes apply in Discord within a few seconds.") }}
 ```
 
-| Kind | Color | Use it for |
+| Kind | Icon | Use it for |
 |------|------|--------------|
-| `success` | Secondary, the green in `globals.py` | Something worked, like a save. |
-| `error` | Tertiary, the red in `globals.py` | Something failed or needs fixing. |
-| `misc` | Primary, the orange in `globals.py` | Anything else worth pointing out, like a module being turned off. |
+| `success` | A checkmark | Something worked, like a save. |
+| `error` | An exclamation mark | Something failed or needs fixing. |
+| `misc` | An i | Anything else worth pointing out, like a module being turned off. |
 
 Banners are only for what just happened or needs attention. Descriptions of how a page works use the plain `dashboard-notice` style instead.
 To fill in a banner from a script, render it hidden with an id, like `banner("error", "", id="dashboard-error", hidden=True)`, then set its text and unhide it.
 
 ## Charts
-The status page and the dashboard's Server Stats page share their charts. The shapes are worked out in Python by `charts.py`, and the tooltips are added by `static/js/charts.js`, so a new chart only needs its data and some markup.
+The status page and the dashboard's Server Stats page share their charts. The shapes are worked out in Python by `src/core/charts.py`, and the tooltips are added by `src/website/static/js/charts.js`, so a new chart only needs its data and some markup.
 
 **Drawing a chart**
 Charts are SVG polygons drawn in a fixed size, which the page stretches to fit its card. `scale` turns values into heights, then `area_points` gives the filled shape. Server Stats scales its counts from zero, while the status page fits the scale to its values so small changes still show.

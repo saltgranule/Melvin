@@ -94,7 +94,7 @@ Change thanks settings for this server.
 Requires Manage Server. Guild only.
 
 **Behavior**
-The command replies with the same settings card as every other module's config command. Each change saves straight away. The same settings can be changed from the dashboard, under Config on the Thanks card.
+The command replies with the same settings card as every other module's config command. Each change saves straight away. The same settings can be changed from the dashboard, under Modify on the Thanks card.
 
 **Settings**
 

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_articles.html" import thumb, meta %}
+{% from "_icons.html" import icon %}
+{% block content %}
+<section class="section-container articles-page">
+    <h1 class="status-heading">Articles</h1>
+    <p class="articles-intro">Things about Melvin worth talking about, from how it's built to where it's going.</p>
+
+    {% if articles %}
+    <ul class="articles-grid">
+        {% for article in articles %}
+        <li {% if loop.first %}class="is-featured"{% endif %}>
+            <a href="{{ url_for('article_page', slug=article.slug) }}" class="article-card">
+                {{ thumb(article) }}
+                <span class="article-card-body">
+                    <span class="article-card-title">{{ article.title }}</span>
+                    {% if article.summary %}<span class="article-card-summary">{{ article.summary }}</span>{% endif %}
+                    {{ meta(article) }}
+                    <span class="article-card-more">Read more {{ icon("caret-right", 12) }}</span>
+                </span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="status-empty">No articles yet, check back soon.</p>
+    {% endif %}
+</section>
+{% endblock %}

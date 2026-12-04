@@ -1,0 +1,11 @@
+{% from "_icons.html" import icon %}
+{% macro search(label, entries) -%}
+<div class="search" data-entries='{{ entries | tojson }}'>
+    <label class="search-box">
+        {{ icon("magnifying-glass", 18) }}
+        <input type="text" class="search-input" placeholder="Type here to search" autocomplete="off" spellcheck="false"
+               role="combobox" aria-label="{{ label }}" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">
+    </label>
+    <ul class="search-results" id="search-results" role="listbox" aria-label="{{ label }}" hidden></ul>
+</div>
+{%- endmacro %}

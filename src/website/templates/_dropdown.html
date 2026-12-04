@@ -1,0 +1,21 @@
+{% from "_icons.html" import icon %}
+{# a <details> styled like an input. checkboxes when multiple, radios otherwise, so it submits like a normal form field #}
+{% macro dropdown(id, name, options, selected, multiple=false, locked=false) -%}
+{% set chosen = options | selectattr(0, "in", selected) | map(attribute=1) | join(", ") %}
+<details class="dashboard-dropdown" {% if locked %}data-locked{% endif %}>
+    <summary class="dashboard-input dashboard-dropdown-toggle" id="{{ id }}"
+             aria-describedby="{{ id }}-description" {% if locked %}aria-disabled="true"{% endif %}>
+        <span class="dashboard-dropdown-value">{{ chosen or "None" }}</span>
+        {{ icon("caret-down", 12, "dashboard-dropdown-chevron") }}
+    </summary>
+    <div class="dashboard-dropdown-panel" role="{{ 'group' if multiple else 'radiogroup' }}" aria-labelledby="{{ id }}">
+        {% for value, label in options %}
+        <label class="dashboard-checkbox dashboard-dropdown-option">
+            <input type="{{ 'checkbox' if multiple else 'radio' }}" name="{{ name }}" value="{{ value }}"
+                   {% if value in selected %}checked{% endif %} {% if locked %}disabled{% endif %}>
+            {{ label }}
+        </label>
+        {% endfor %}
+    </div>
+</details>
+{%- endmacro %}

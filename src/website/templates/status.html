@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_component_embed.html" import component_embed with context %}
+{% from "_banner.html" import banner %}
+{% from "_perf.html" import perf_chart, perf_stats %}
+{% from "_sidebar.html" import help %}
+{% block meta_tags %}
+    <meta property="og:title" content="Status">
+    <meta property="og:description" content="A page dedicated to latency information regarding melvin.">
+    <meta property="og:image" content="{{ url_for('static', filename='media/SOG.jpg', _external=True) }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta name="theme-color" content="{{ theme.primary }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Status">
+    <meta name="twitter:description" content="A page dedicated to latency information regarding melvin.">
+    <meta name="twitter:image" content="{{ url_for('static', filename='media/SOG.jpg', _external=True) }}">
+    {{ component_embed("Status", "view melvin's current status, and stuff.", url_for('static', filename='media/SOG.jpg', _external=True)) }}
+{% endblock %}
+{% block content %}
+<section class="section-container status-section" id="status-section">
+    <h1 class="perf-page-title">Status</h1>
+    {% set banner_kinds = {"ok": "success", "degraded": "misc", "down": "error", "unknown": "misc"} %}
+    {{ banner(banner_kinds[overall.state], overall.label) }}
+
+    {% for shard in shards %}
+    {{ perf_chart(
+        "Shard " ~ shard.shard_id, "Checked " ~ shard.last_checked,
+        "Shard " ~ shard.shard_id ~ " latency: gateway " ~ shard.latency_ms ~ "ms, API " ~ shard.api_latency_ms ~ "ms.",
+        shard.tooltip_points, shard.chart_width, shard.chart_height,
+        [{"name": "API", "points": shard.api_chart_points, "key": "series-2"},
+         {"name": "Gateway", "points": shard.chart_points, "key": "series-1"}],
+        shard.span ~ " ago" if shard.span else "",
+    ) }}
+    {{ perf_stats([
+        {"label": "Gateway", "value": shard.latency_ms ~ "ms"},
+        {"label": "API", "value": shard.api_latency_ms ~ "ms"},
+        {"label": "Uptime", "value": shard.uptime},
+    ]) }}
+    {% else %}
+    <p class="status-empty">No shard data yet.</p>
+    {% endfor %}
+
+    <h2 class="perf-title perf-totals">Totals</h2>
+    {% if metrics %}
+    {{ perf_stats([
+        {"label": "Servers", "value": "{:,}".format(metrics.guild_count), "meta": metrics.last_checked},
+        {"label": "Users", "value": "{:,}".format(metrics.member_count), "meta": metrics.last_checked},
+        {"label": "Commands ran", "value": "{:,}".format(metrics.command_count), "meta": metrics.last_checked},
+    ]) }}
+    {% else %}
+    <p class="status-empty">No metrics data yet.</p>
+    {% endif %}
+
+    {{ help("Having problems?", "Read the docs first, then report it on the support server.", links.invite, "Open the support server") }}
+</section>
+
+{% include "_status_script.html" %}
+{% endblock %}

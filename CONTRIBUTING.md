@@ -7,9 +7,11 @@ Melvin is open source and community managed. When in doubt, refer to Melvin's [s
 - **Website:** Entrance file is `app.py`. Note that this also starts the bot.
 
 ## Layout
-- **`/cogs`:** Each module has its own file under this directory. Refer to `template.py` if you are unsure on where to start when creating a module. Helpers should go into the respective cog file rather than a shared file. There is also a `/helpers` directory, if you think the helper should be shared.
-- **`/ui`:** UI classes for Melvin.
-- **`/docs`:**  Documentation for modules. Open to contributions. `developers.md` addresses some common questions if you are stuck.
+- **`/src/bot`:** The Discord bot. Each module has its own file in `cogs`, refer to `_template.py` if you are unsure on where to start when creating a module. UI classes are in `ui`. Helpers should go into the respective cog file rather than a shared file.
+- **`/src/website`:** The website and dashboard. Pages are in `templates`, styles, scripts and images are in `static`.
+- **`/src/core`:** Anything both of them use, like module settings and shared helpers.
+- **`/docs`:** Documentation for modules. Open to contributions. `developers.md` addresses some common questions if you are stuck.
+- **`/articles`** and **`/legal`:** Articles and policies shown on the website.
 
 ## Formatting & Code Style
 - Do your best to match the style of the rest of the codebase.

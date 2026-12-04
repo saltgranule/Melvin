@@ -1,0 +1,31 @@
+{% from "_icons.html" import icon %}
+{% from "_search.html" import search %}
+{% macro sidebar(label, items, search_label, entries, home, keep_list=False) -%}
+<aside class="docs-page-nav {{ 'keeps-list' if keep_list else '' }}">
+    <a href="{{ home }}" class="docs-list-item docs-page-home">{{ icon("home", 16) }}Home</a>
+    {% if entries %}{{ search(search_label, entries) }}{% endif %}
+
+    <nav class="docs-page-list" aria-label="{{ label }}">
+        <p class="docs-page-label">{{ label }}</p>
+        <ul class="docs-list">
+            {% for item in items %}
+            <li>
+                <a href="{{ item.url }}" class="docs-list-item {{ 'is-active' if item.active else '' }}"
+                   {% if item.active %}aria-current="page"{% endif %}>
+                    {{ icon(item.icon, 16) }}
+                    <span class="docs-list-name">{{ item.name }}</span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </nav>
+</aside>
+{%- endmacro %}
+
+{% macro help(title, text, url, link) -%}
+<div class="docs-help">
+    <h2 class="docs-help-title">{{ title }}</h2>
+    <p>{{ text }}</p>
+    <a href="{{ url }}">{{ link }}</a>
+</div>
+{%- endmacro %}

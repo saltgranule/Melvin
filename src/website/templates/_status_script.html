@@ -1,0 +1,18 @@
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+    (function () {
+        // swap in fresh numbers every minute, but never while someone is reading a tooltip
+        setInterval(function () {
+            if (document.hidden || window.melvinCharts.isActive()) return;
+            fetch(window.location.href)
+                .then(function (response) { return response.ok ? response.text() : null; })
+                .then(function (html) {
+                    if (!html || window.melvinCharts.isActive()) return;
+                    var next = new DOMParser().parseFromString(html, "text/html").getElementById("status-section");
+                    var current = document.getElementById("status-section");
+                    if (next && current) current.replaceWith(next);
+                })
+                .catch(function () {});
+        }, 60000);
+    })();
+</script>

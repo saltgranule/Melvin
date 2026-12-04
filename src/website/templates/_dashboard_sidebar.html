@@ -1,0 +1,10 @@
+{% from "_sidebar.html" import sidebar %}
+{# shared by every server page in the dashboard #}
+{% set items = namespace(all=[]) %}
+{% for section in sections %}
+{% set items.all = items.all + [{
+    "name": section.label, "url": section.url, "active": section.active,
+    "icon": "chart" if "stats" in section.label | lower else "settings",
+}] %}
+{% endfor %}
+{{ sidebar(guild.name, items.all, "Search modules", module_search(guild.id), home=url_for("dashboard.index"), keep_list=True) }}

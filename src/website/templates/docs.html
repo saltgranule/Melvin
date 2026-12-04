@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_search.html" import search %}
+{% from "_sidebar.html" import sidebar, help %}
+{% from "_icons.html" import icon %}
+{% from "_component_embed.html" import component_embed with context %}
+{% block meta_tags %}
+    <meta property="og:title" content="Documentation">
+    <meta property="og:description" content="A page dedicated to documentation for melvin.">
+    <meta property="og:image" content="{{ url_for('static', filename='media/DOG.jpg', _external=True) }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta name="theme-color" content="{{ theme.primary }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Documentation">
+    <meta name="twitter:description" content="A page dedicated to documentation for melvin.">
+    <meta name="twitter:image" content="{{ url_for('static', filename='media/DOG.jpg', _external=True) }}">
+    {{ component_embed("Documentation", "documentation for every melvin module and command.", url_for('static', filename='media/DOG.jpg', _external=True)) }}
+{% endblock %}
+{% block body_class %}{% if doc %} class="docs-body"{% endif %}{% endblock %}
+{% block nav %}{% if not doc %}{{ super() }}{% endif %}{% endblock %}
+{% block footer %}{% if not doc %}{{ super() }}{% endif %}{% endblock %}
+{% block content %}
+{% if not doc %}
+<main class="docs-home">
+    <h1 class="docs-home-title">Melvin Documentation</h1>
+    {{ search("Search docs", docs_search()) }}
+
+    <ul class="docs-home-grid">
+        {% for item in docs %}
+        <li>
+            <a href="{{ url_for('docs_page', slug=item.slug) }}" class="docs-home-tile">
+                {{ icon("align-center" if item.is_module else "message", 32) }}
+                <span class="docs-home-text">
+                    <span class="docs-home-name">{{ item.name }}</span>
+                    <span class="docs-home-about">{{ item.headings[:3] | map(attribute="name") | join(", ") }}</span>
+                </span>
+            </a>
+        </li>
+        {% else %}
+        <li class="docs-list-empty">No docs yet.</li>
+        {% endfor %}
+    </ul>
+</main>
+{% else %}
+<div class="docs-page">
+    {% set items = namespace(all=[]) %}
+    {% for item in docs %}
+    {% set items.all = items.all + [{
+        "name": item.name, "url": url_for("docs_page", slug=item.slug), "active": item.slug == active_slug,
+        "icon": "align-center" if item.is_module else "message",
+    }] %}
+    {% endfor %}
+    {{ sidebar("Documentation", items.all, "Search docs", docs_search(), home=url_for("docs_index")) }}
+
+    <main class="docs-content">
+        {{ doc.content | safe }}
+
+        {{ help("Make this page better", "You can contribute to the documentation in our repo.", links.github, "Open GitHub") }}
+    </main>
+
+    {% if doc.headings %}
+    <aside class="docs-toc" aria-label="In this article">
+        <p class="docs-toc-title">In this article</p>
+        <ul class="docs-toc-list">
+            {% for heading in doc.headings %}
+            <li>
+                <a href="#{{ heading.id }}" class="docs-toc-link {{ 'is-sub' if heading.level == 3 else '' }}">{{ heading.name }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </aside>
+    {% endif %}
+</div>
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/toc.js') }}"></script>
+{% endblock %}

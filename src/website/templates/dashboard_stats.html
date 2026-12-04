@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_sidebar.html" import help %}
+{% from "_banner.html" import banner %}
+{% from "_perf.html" import perf_chart, perf_stats %}
+{% block body_class %} class="docs-body"{% endblock %}
+{% block nav %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="docs-page">
+    {% include "_dashboard_sidebar.html" %}
+
+    <main class="dashboard-main">
+        <h1 class="perf-page-title">Server Stats</h1>
+
+        <nav class="dashboard-range" aria-label="Time range">
+            {% for key, label in ranges %}
+            <a href="{{ url_for('dashboard.server_stats_page', guild_id=guild.id, range=key) }}"
+               class="dashboard-range-option {{ 'is-selected' if key == range_key else '' }}"
+               {% if key == range_key %}aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
+        </nav>
+
+        {# only ever one banner, the most important one #}
+        {% if not counting %}
+        {{ banner("error", "The Server Stats module is turned off in this server, so nothing new is being counted. Turn it back on in Modules.") }}
+        {% elif not has_data %}
+        {{ banner("misc", "No stats yet, check back in an hour. Melvin counts totals for the whole server each hour, never who sent what or what was said.") }}
+        {% else %}
+        {{ banner("misc", "Melvin counts totals for the whole server each hour, never who sent what or what was said.") }}
+        {% endif %}
+
+        {{ perf_chart(
+            "Activity", "Last " ~ range_label,
+            "Messages and voice minutes over the last " ~ range_label ~ ", " ~ cards[0].value ~ " messages and " ~ cards[1].value ~ " voice minutes in total.",
+            activity.tooltip, width, height,
+            [{"name": "Voice minutes", "points": activity.voice, "key": "series-2"},
+             {"name": "Messages", "points": activity.messages, "key": "series-1"}],
+            start_label,
+        ) }}
+        {{ perf_stats(cards[:2]) }}
+
+        {{ perf_chart(
+            "Members", "Last " ~ range_label,
+            "Member count over the last " ~ range_label ~ ", currently " ~ cards[2].value ~ ", " ~ cards[3].value ~ " over that time.",
+            members.tooltip, width, height,
+            [{"name": "Members", "points": members.points, "key": "series-1"}],
+            start_label,
+        ) }}
+        {{ perf_stats(cards[2:]) }}
+
+        {{ help("Found a problem?", "This dashboard is still under development, please tell us about any errors on the support server.", links.invite, "Open the support server") }}
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

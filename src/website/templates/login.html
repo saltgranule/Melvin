@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_banner.html" import banner %}
+{% from "_search.html" import search %}
+{% from "_icons.html" import icon %}
+{% block body_class %} class="home-body"{% endblock %}
+{% block ribbon %}{% endblock %}
+{% block content %}
+{% set legal = {"visible": false} %}
+<section class="home-cta">
+    <img src="{{ url_for('static', filename='media/cta.webp') }}" alt="" class="home-cta-image" width="3840" height="2560" fetchpriority="high">
+    <div class="home-cta-panel">
+        <h1 class="login-title">neat 'n tidy community managed Discord bot</h1>
+
+        {% if error %}
+        {{ banner("error", error) }}
+        {% endif %}
+
+        <div class="login-actions">
+            {% if dashboard_user %}
+            <a href="{{ url_for('dashboard.index') }}" class="btn btn-tertiary">{{ icon("forward", 14) }}Open dashboard</a>
+            {% else %}
+            <a href="{{ url_for('dashboard.login') }}" class="btn btn-tertiary">{{ icon("forward", 14) }}Continue with Discord</a>
+            {% endif %}
+            <a href="{{ links.add }}" class="btn btn-light">{{ icon("add", 14) }}Add to server</a>
+        </div>
+
+        {% include "_community.html" %}
+
+        {% if legal.visible %}
+        <p class="login-legal">
+            Melvin only asks to see your name, avatar, and server list. By continuing, you agree to our
+            <a href="{{ url_for('terms') }}">Terms of Service</a> and <a href="{{ url_for('privacy') }}">Privacy Policy</a>.
+        </p>
+        {% endif %}
+    </div>
+
+    <div class="home-cta-status">
+        <div class="home-cta-shards" id="status-section">
+            {% for shard in shard_status() %}
+            {% include "_shard_card.html" %}
+            {% endfor %}
+        </div>
+
+        {{ search("Search docs", docs_search()) }}
+
+        <div class="sticky-note">
+            <div class="sticky-note-bar" aria-hidden="true">
+                {{ icon("add", 14) }}
+                {{ icon("more", 14, "sticky-note-more") }}
+                {{ icon("x", 14) }}
+            </div>
+            <div class="sticky-note-text" id="sticky-note-text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Sticky note" spellcheck="false">{{ site_banner.text if site_banner else sticky_note }}</div>
+            <div class="sticky-note-tools" role="toolbar" aria-label="Note formatting">
+                <button type="button" data-command="bold" aria-label="Bold">{{ icon("bold", 14) }}</button>
+                <button type="button" data-command="italic" aria-label="Italic">{{ icon("italic", 14) }}</button>
+                <button type="button" data-command="underline" aria-label="Underline">{{ icon("underline", 14) }}</button>
+                <button type="button" data-command="strikeThrough" aria-label="Strikethrough"><s>abc</s></button>
+                <button type="button" data-command="insertUnorderedList" aria-label="Bullets">{{ icon("list", 14) }}</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include "_status_script.html" %}
+<script src="{{ url_for('static', filename='js/sticky-note.js') }}"></script>
+{% endblock %}

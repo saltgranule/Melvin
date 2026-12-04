@@ -19,7 +19,7 @@ Requires Manage Server. Guild only.
 **Behavior**
 The command replies with a settings card listing each setting, what it does, and its current value. Channels and roles are picked from a select menu, and deselecting clears them. Other settings have an Edit button that opens a form, and leaving the form empty resets the setting to its default.
 Each change saves straight away and the card updates in place. Only members with Manage Server can use the card, and it stops responding after 5 minutes.
-The same settings can be changed from the dashboard on the website, under Config on the module's card.
+The same settings can be changed from the dashboard on the website, under Modify on the module's card.
 
 **Settings**
 

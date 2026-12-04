@@ -35,7 +35,7 @@ Requires Manage Server. Guild only.
 **Behavior**
 The command replies with a settings card listing each setting, what it does, and its current value. Channels are picked from a select menu, up to 25 of them, and deselecting all of them clears the setting. The menu also lists text channels. Only announcement channels are published, other channels are skipped.
 Each change saves straight away and the card updates in place. Only members with Manage Server can use the card, and it stops responding after 5 minutes.
-The same settings can be changed from the dashboard on the website, under Config on the module's card, where each channel has a checkbox.
+The same settings can be changed from the dashboard on the website, under Modify on the module's card, where each channel has a checkbox.
 
 **Settings**
 

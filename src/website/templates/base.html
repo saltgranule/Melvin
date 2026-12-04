@@ -1,0 +1,169 @@
+{% from "_icons.html" import icon -%}
+{% from "_banner.html" import banner -%}
+{% from "_component_embed.html" import component_embed with context -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Melvin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='media/logo/clear/favicon-black-16.png') }}" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='media/logo/clear/favicon-black-32.png') }}" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='media/logo/clear/favicon-black-48.png') }}" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='media/logo/clear/favicon-white-16.png') }}" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='media/logo/clear/favicon-white-32.png') }}" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='media/logo/clear/favicon-white-48.png') }}" media="(prefers-color-scheme: dark)">
+    <style>
+        :root {
+            --primary: {{ theme.primary }};
+            --secondary: {{ theme.secondary }};
+            --tertiary: {{ theme.tertiary }};
+            --quaternary: {{ theme.quaternary }};
+        }
+
+    </style>
+    {% block meta_tags %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Melvin">
+    <meta property="og:description" content="a demonstration of community driven consistency towards the discord bot space. Open to contributions.">
+    <meta property="og:image" content="{{ url_for('static', filename='media/OG.jpg', _external=True) }}">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta name="theme-color" content="{{ theme.primary }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Melvin">
+    <meta name="twitter:description" content="a demonstration of community driven consistency towards the discord bot space. Open to contributions.">
+    <meta name="twitter:image" content="{{ url_for('static', filename='media/OG.jpg', _external=True) }}">
+    {{ component_embed("Melvin", "an open source, community managed discord bot, stable and paywall free.", url_for('static', filename='media/OG.jpg', _external=True)) }}
+    {% endblock %}
+    {% block head %}{% endblock %}
+</head>
+<body{% block body_class %}{% endblock %}>
+    {% block ribbon %}
+    {% if site_banner %}
+    {{ banner(site_banner.style, site_banner.text, classes="site-ribbon") }}
+    {% endif %}
+    {% endblock %}
+    {% block nav %}
+    <nav class="navbar">
+        <details class="nav-menu nav-menu-all">
+            <summary class="navbar-link nav-menu-toggle" aria-label="All pages">{{ icon("menu", 18) }}</summary>
+            <div class="user-menu-panel nav-menu-panel">
+                <div class="user-menu-actions">
+                    <a href="/articles" class="user-menu-item">Articles</a>
+                    <a href="/docs" class="user-menu-item">Docs</a>
+                    <a href="/status" class="user-menu-item">Status</a>
+                    <a href="{{ links.invite }}" class="user-menu-item">Help</a>
+                    <a href="/donations" class="user-menu-item">Donations</a>
+                </div>
+            </div>
+        </details>
+        <a href="/" class="navbar-brand">
+            <picture>
+                <source srcset="{{ url_for('static', filename='media/logo/clear/favicon-white-32.png') }} 1x, {{ url_for('static', filename='media/logo/clear/favicon-white-64.png') }} 2x, {{ url_for('static', filename='media/logo/clear/favicon-white-128.png') }} 4x" media="(prefers-color-scheme: dark)">
+                <img src="{{ url_for('static', filename='media/logo/clear/favicon-black-32.png') }}" srcset="{{ url_for('static', filename='media/logo/clear/favicon-black-32.png') }} 1x, {{ url_for('static', filename='media/logo/clear/favicon-black-64.png') }} 2x, {{ url_for('static', filename='media/logo/clear/favicon-black-128.png') }} 4x" width="32" height="32" alt="Melvin" class="navbar-logo">
+            </picture>
+        </a>
+        <div class="navbar-links">
+            <details class="nav-menu">
+                <summary class="navbar-link nav-menu-toggle {{ 'is-active' if active == 'articles' else '' }}">
+                    Articles{{ icon("caret-down", 10, "nav-menu-chevron") }}
+                </summary>
+                <div class="user-menu-panel nav-menu-panel nav-menu-articles">
+                    <div class="user-menu-actions">
+                        {% for article in recent_articles()[:3] %}
+                        <a href="{{ url_for('article_page', slug=article.slug) }}" class="user-menu-item nav-menu-article">{{ article.title }}</a>
+                        {% endfor %}
+                        <a href="{{ url_for('articles_index') }}" class="user-menu-item">All articles</a>
+                    </div>
+                </div>
+            </details>
+            <details class="nav-menu">
+                <summary class="navbar-link nav-menu-toggle {{ 'is-active' if active in ('docs', 'status', 'donations') else '' }}">
+                    Resources{{ icon("caret-down", 10, "nav-menu-chevron") }}
+                </summary>
+                <div class="user-menu-panel nav-menu-panel">
+                    <div class="user-menu-actions">
+                        <a href="/docs" class="user-menu-item">Docs</a>
+                        <a href="/status" class="user-menu-item">Status</a>
+                        <a href="{{ links.invite }}" class="user-menu-item">Help</a>
+                        <a href="/donations" class="user-menu-item">Donations</a>
+                    </div>
+                </div>
+            </details>
+        </div>
+        <div class="navbar-actions">
+            <a href="{{ links.add }}" class="navbar-link">Add Melvin</a>
+            {% if dashboard_user %}
+            <details class="user-menu">
+                <summary class="navbar-link user-chip" aria-label="Account menu, logged in as {{ dashboard_user.name }}">
+                    <img src="{{ dashboard_avatar }}" alt="" class="dashboard-user-avatar">
+                    <span class="user-chip-name">{{ dashboard_user.name }}</span>
+                </summary>
+                <div class="user-menu-panel">
+                    <div class="user-menu-account">
+                        <img src="{{ dashboard_avatar }}" alt="" class="user-menu-avatar">
+                        <span class="user-menu-name">{{ dashboard_user.name }}</span>
+                    </div>
+                    <div class="user-menu-actions">
+                        <a href="{{ url_for('dashboard.index') }}" class="user-menu-item">Your servers</a>
+                        <form method="post" action="{{ url_for('dashboard.logout') }}">
+                            <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                            <button type="submit" class="user-menu-item">Sign out</button>
+                        </form>
+                    </div>
+                </div>
+            </details>
+            {% else %}
+            <a href="{{ url_for('dashboard.login') }}" class="navbar-link navbar-signin">Sign in{{ icon("contact", 18) }}</a>
+            {% endif %}
+        </div>
+    </nav>
+    {% endblock %}
+
+    <main class="page-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <footer class="site-footer">
+        <div class="footer-main">
+            <div class="footer-col">
+                <h2 class="footer-heading">Melvin</h2>
+                <a href="{{ links.add }}" class="footer-link">Add to server</a>
+                <a href="/dashboard/" class="footer-link">Dashboard</a>
+                <a href="/donations" class="footer-link">Donations</a>
+            </div>
+
+            <div class="footer-col">
+                <h2 class="footer-heading">Learn</h2>
+                <a href="/docs" class="footer-link">Docs</a>
+                <a href="/articles" class="footer-link">Articles</a>
+            </div>
+
+            <div class="footer-col">
+                <h2 class="footer-heading">Support</h2>
+                <a href="{{ links.invite }}" class="footer-link">Support server</a>
+                <a href="/status" class="footer-link">Status</a>
+            </div>
+
+            <div class="footer-col">
+                <h2 class="footer-heading">Developer</h2>
+                <a href="{{ links.github }}" class="footer-link">GitHub</a>
+                <a href="/docs/developers" class="footer-link">Make a module</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <a href="{{ url_for('privacy') }}" class="footer-link">Privacy</a>
+            <a href="{{ url_for('terms') }}" class="footer-link">Terms of service</a>
+            <span>&copy; JustMelvin</span>
+        </div>
+    </footer>
+    {% endblock %}
+    <script src="{{ url_for('static', filename='js/user-menu.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/reveal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/search.js') }}"></script>
+</body>
+</html>

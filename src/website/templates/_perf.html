@@ -1,0 +1,38 @@
+{% macro perf_chart(title, detail, label, tooltip, width, height, series, start) -%}
+<section class="perf">
+    <div class="perf-header">
+        <h2 class="perf-title">{{ title }}</h2>
+        <span class="perf-detail">{{ detail }}</span>
+    </div>
+    <div class="perf-legend">
+        {% for item in series | reverse %}
+        <span class="perf-legend-item"><span class="status-tooltip-key is-{{ item.key }}" aria-hidden="true"></span>{{ item.name }}</span>
+        {% endfor %}
+    </div>
+    <div class="status-chart perf-chart" tabindex="0" role="img"
+         aria-label="{{ label }} Use left and right arrow keys to step through readings."
+         data-points='{{ tooltip | tojson }}'>
+        <svg viewBox="0 0 {{ width }} {{ height }}" preserveAspectRatio="none" aria-hidden="true">
+            {% for item in series %}
+            <polygon points="{{ item.points }}" class="status-chart-{{ item.key }}"></polygon>
+            {% endfor %}
+        </svg>
+    </div>
+    <div class="perf-axis" aria-hidden="true">
+        <span>{{ start }}</span>
+        <span>Now</span>
+    </div>
+</section>
+{%- endmacro %}
+
+{% macro perf_stats(stats) -%}
+<dl class="perf-stats">
+    {% for stat in stats %}
+    <div>
+        <dt>{{ stat.label }}</dt>
+        <dd>{{ stat.value }}</dd>
+        {% if stat.meta %}<dd class="perf-meta">{{ stat.meta }}</dd>{% endif %}
+    </div>
+    {% endfor %}
+</dl>
+{%- endmacro %}

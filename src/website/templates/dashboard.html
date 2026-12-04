@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_search.html" import search %}
+{% from "_sidebar.html" import help %}
+{% block content %}
+<main class="docs-home">
+    <h1 class="docs-home-title">Your servers</h1>
+
+    {% if guilds %}
+    {% set entries = namespace(all=[]) %}
+    {% for guild in guilds %}
+    {% set entries.all = entries.all + [{
+        "name": guild.name,
+        "from": none if guild.has_bot else "Add Melvin",
+        "url": url_for("dashboard.modules", guild_id=guild.id) if guild.has_bot else add_bot_url,
+    }] %}
+    {% endfor %}
+    {{ search("Search servers", entries.all) }}
+
+    <ul class="docs-home-grid">
+        {% for guild in guilds %}
+        <li>
+            <a href="{{ url_for('dashboard.modules', guild_id=guild.id) if guild.has_bot else add_bot_url }}"
+               class="docs-home-tile server-tile {{ '' if guild.has_bot else 'is-missing' }}">
+                {% if guild.icon_url %}
+                <img src="{{ guild.icon_url }}" alt="" class="server-tile-icon" loading="lazy">
+                {% else %}
+                <span class="server-tile-icon" aria-hidden="true">{{ guild.initials }}</span>
+                {% endif %}
+                <span class="docs-home-text">
+                    <span class="docs-home-name" title="{{ guild.name }}">{{ guild.name }}</span>
+                    <span class="docs-home-about">{{ "Modules, server stats" if guild.has_bot else "Add Melvin" }}</span>
+                </span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="docs-home-empty">You don't have Manage Server in any servers yet.</p>
+    {% endif %}
+
+    <div class="docs-home-help">
+        {{ help("Can't config a server?", "Make sure Melvin is in the server you intend to manage.", links.add, "Add Melvin") }}
+        {{ help("Found a problem?", "This dashboard is still under development, please tell us about any errors on the support server.", links.invite, "Open the support server") }}
+    </div>
+</main>
+{% endblock %}

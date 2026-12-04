@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero section-container">
+    <div class="hero-text">
+        <h1 class="hero-title">{{ code }}</h1>
+        <p class="hero-subtitle">{{ message }}</p>
+        <div class="hero-cta">
+            <a href="{{ links.add }}" class="btn btn-primary">Add Melvin</a>
+            <a href="{{ links.github }}" class="btn btn-dark">GitHub</a>
+        </div>
+    </div>
+
+    <div class="hero-logo-wrap">
+        <span class="logo hero-logo" aria-hidden="true"></span>
+    </div>
+</section>
+{% endblock %}

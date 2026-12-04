@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_banner.html" import banner %}
+{% from "_sidebar.html" import sidebar, help %}
+{% block body_class %} class="docs-body"{% endblock %}
+{% block nav %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="docs-page">
+    {% include "_dashboard_sidebar.html" %}
+
+    <main class="dashboard-main">
+        <div class="dashboard-header">
+            <h1 class="status-heading">Modules</h1>
+        </div>
+
+        {{ banner("success", saved_message or "", id="dashboard-success", hidden=not saved_message) }}
+        {{ banner("error", "", id="dashboard-error", hidden=True) }}
+
+        <ul class="docs-home-grid module-grid" id="module-list">
+            {% for module in modules %}
+            <li class="docs-home-tile module-tile">
+                {{ icon("align-center", 32) }}
+                <div class="docs-home-text">
+                <span class="docs-home-name" id="module-{{ module.key }}">{{ module.label }}</span>
+                <p class="docs-home-about">{{ module.description }}</p>
+                <div class="dashboard-module-actions">
+                    <form method="post" action="{{ url_for('dashboard.toggle_module', guild_id=guild.id, module=module.key) }}" class="dashboard-toggle">
+                        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                        <input type="hidden" name="enabled" value="{{ 'false' if module.enabled else 'true' }}">
+                        <button type="submit" class="dashboard-switch" role="switch" id="toggle-{{ module.key }}"
+                                aria-checked="{{ 'true' if module.enabled else 'false' }}"
+                                aria-labelledby="module-{{ module.key }}">
+                            <span class="dashboard-switch-option is-on" aria-hidden="true">On</span>
+                            <span class="dashboard-switch-option is-off" aria-hidden="true">Off</span>
+                        </button>
+                    </form>
+                    {% if module.configurable %}
+                    <a href="{{ url_for('dashboard.module_config_page', guild_id=guild.id, module=module.key) }}" class="btn btn-primary btn-small">Modify</a>
+                    {% endif %}
+                </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {{ help("Have an idea for a module?", "Melvin is open to ideas for new modules and settings, share yours on the support server.", links.invite, "Open the support server") }}
+        {{ help("Found a problem?", "This dashboard is still under development, please tell us about any errors on the support server.", links.invite, "Open the support server") }}
+    </main>
+</div>
+
+<script>
+    (function () {
+        var errorBox = document.getElementById("dashboard-error");
+
+        var successBox = document.getElementById("dashboard-success");
+
+        function showError(message) {
+            successBox.hidden = true;
+            errorBox.querySelector(".banner-text").textContent = message;
+            errorBox.hidden = false;
+        }
+
+        function showSaved(label, enabled) {
+            errorBox.hidden = true;
+            successBox.querySelector(".banner-text").textContent = label + " turned " + (enabled ? "on" : "off") + ".";
+            successBox.hidden = false;
+        }
+
+        document.querySelectorAll(".dashboard-toggle").forEach(function (form) {
+            var button = form.querySelector(".dashboard-switch");
+            var wanted = form.querySelector("input[name=enabled]");
+            var label = document.getElementById(button.getAttribute("aria-labelledby")).textContent.trim();
+
+            function setState(enabled) {
+                button.setAttribute("aria-checked", enabled ? "true" : "false");
+                wanted.value = enabled ? "false" : "true";
+            }
+
+            form.addEventListener("submit", function (event) {
+                event.preventDefault();
+                if (button.disabled) return;
+
+                var enabling = wanted.value === "true";
+                var body = new FormData(form);
+                setState(enabling);
+                button.disabled = true;
+
+                fetch(form.action, { method: "POST", body: body, headers: { "X-Requested-With": "fetch" } })
+                    .then(function (response) {
+                        return response.json().then(function (data) {
+                            return { ok: response.ok, data: data };
+                        });
+                    })
+                    .then(function (result) {
+                        if (result.ok) {
+                            setState(result.data.enabled);
+                            showSaved(label, result.data.enabled);
+                        } else {
+                            setState(!enabling);
+                            showError(result.data.error);
+                        }
+                    })
+                    .catch(function () {
+                        setState(!enabling);
+                        showError("Couldn't save that, please check your connection and try again.");
+                    })
+                    .finally(function () {
+                        button.disabled = false;
+                    });
+            });
+        });
+    })();
+</script>
+{% endblock %}
