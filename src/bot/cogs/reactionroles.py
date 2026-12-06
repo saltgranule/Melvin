@@ -31,7 +31,6 @@ MODULE = Module(
 )
 
 STALE_PANEL = "This panel has changed. Ask a moderator to republish it."
-COG_NAME = KEY
 
 @app_commands.allowed_installs(guilds=True, users=False)
 @app_commands.allowed_contexts(guilds=True, dms=False, private_channels=False)
@@ -53,13 +52,6 @@ class ReactionRolesCog(
         for panel in await self.store.all_panels():
             self._remember(panel)
             self._register(panel)
-        try:
-            self.bot.tree.add_command(edit_panel_menu)
-        except app_commands.CommandAlreadyRegistered:
-            pass
-
-    async def cog_unload(self) -> None:
-        self.bot.tree.remove_command(edit_panel_menu.name, type=edit_panel_menu.type)
 
     def _remember(self, panel: rr.Panel) -> None:
         self._forget(panel.id)
@@ -227,18 +219,6 @@ class ReactionRolesCog(
             target = await self._get(panel)
         if target is None or target.guild_id != interaction.guild_id:
             await send_error(interaction, "There's no reaction role panel with that ID or message.")
-            return
-        await open_editor(self, interaction, target)
-
-    async def open_editor_for_message(self, interaction: discord.Interaction, message_id: int) -> None:
-        await interaction.response.defer(ephemeral=True)
-        user = interaction.user
-        if not isinstance(user, discord.Member) or not user.guild_permissions.manage_roles:
-            await send_error(interaction, "You need the Manage Roles permission to edit panels.")
-            return
-        target = await self.store.panel_by_message(message_id)
-        if target is None or target.guild_id != interaction.guild_id:
-            await send_error(interaction, "There's no reaction role panel on that message.")
             return
         await open_editor(self, interaction, target)
 
@@ -493,20 +473,6 @@ class ReactionRolesCog(
                 self._forget(panel_id)
         except Exception:
             log.exception("Couldn't clean up reaction roles for guild %s", guild.id)
-
-async def _edit_panel_menu(interaction: discord.Interaction, message: discord.Message) -> None:
-    cog = interaction.client.get_cog(COG_NAME)
-    if cog is None:
-        await send_error(interaction, "Reaction roles isn't available right now.")
-        return
-    await cog.open_editor_for_message(interaction, message.id)
-
-edit_panel_menu = app_commands.ContextMenu(
-    name="Edit reaction panel",
-    callback=_edit_panel_menu,
-    allowed_contexts=app_commands.AppCommandContext(guild=True, dm_channel=False, private_channel=False),
-    allowed_installs=app_commands.AppInstallationType(guild=True, user=False),
-)
 
 async def setup(bot: commands.Bot) -> None:
     await bot.add_cog(ReactionRolesCog(bot))

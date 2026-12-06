@@ -218,31 +218,6 @@ def _decode_view(key: str, text: str) -> discord.ui.LayoutView:
     return _result_view(result, "decoded", label)
 
 
-def _decode_menu_view(text: str, selected: str | None = None) -> discord.ui.LayoutView:
-    view = (
-        ResponseUI("**Pick a format to decode this message from.**")
-        if selected is None
-        else _decode_view(selected, text)
-    )
-    select = discord.ui.Select(
-        placeholder="Decode from...",
-        options=[
-            discord.SelectOption(label=label, value=key, default=key == selected)
-            for key, (label, _, _) in FORMATS.items()
-        ],
-    )
-
-    async def _callback(interaction: discord.Interaction) -> None:
-        await interaction.response.edit_message(
-            view=_decode_menu_view(text, select.values[0]),
-            allowed_mentions=NO_MENTIONS,
-        )
-
-    select.callback = _callback
-    view.container.add_item(discord.ui.ActionRow(select))
-    return view
-
-
 def _urban_text(text: str, limit: int) -> str:
     text = text.replace("\r", "").strip()
     if len(text) > limit:
@@ -416,11 +391,6 @@ class ToolCog(
         self.bot = bot
         self.session: aiohttp.ClientSession | None = None
         self.db_path = DATA_DIR / "reminders.db"
-        self.decode_menu = app_commands.ContextMenu(
-            name="Decode",
-            callback=self.decode_message,
-        )
-        self.bot.tree.add_command(self.decode_menu)
 
     async def cog_load(self) -> None:
         self.session = aiohttp.ClientSession()
@@ -445,27 +415,8 @@ class ToolCog(
 
     async def cog_unload(self) -> None:
         self.check_reminders.cancel()
-        self.bot.tree.remove_command(self.decode_menu.name, type=self.decode_menu.type)
         if self.session is not None:
             await self.session.close()
-
-    async def decode_message(
-        self,
-        interaction: discord.Interaction,
-        message: discord.Message,
-    ) -> None:
-        if not message.content:
-            await interaction.response.send_message(
-                view=ErrorUI("**That message has no text to decode.**"),
-                ephemeral=True,
-            )
-            return
-
-        await interaction.response.send_message(
-            view=_decode_menu_view(message.content),
-            ephemeral=True,
-            allowed_mentions=NO_MENTIONS,
-        )
 
     @app_commands.command(
         name="encode",
