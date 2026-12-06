@@ -28,6 +28,7 @@ from core.globals import (
     DisplayNameFont,
 )
 from core.helpers.files import write_json
+from core.helpers.images import ImageError
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
@@ -77,7 +78,13 @@ class MelvinTree(app_commands.CommandTree):
         interaction: discord.Interaction,
         error: app_commands.AppCommandError,
     ) -> None:
-        if isinstance(error, app_commands.MissingPermissions):
+        original = getattr(error, "original", error)
+        permission_error = (app_commands.MissingPermissions, app_commands.BotMissingPermissions)
+        if isinstance(error, permission_error) and not interaction.is_guild_integration():
+            msg = "**This only works in a server Melvin is in.**"
+        elif isinstance(original, ImageError):
+            msg = f"**{original}**"
+        elif isinstance(error, app_commands.MissingPermissions):
             msg = "**You do not have permission to do this.**"
         elif isinstance(error, app_commands.BotMissingPermissions):
             missing = ", ".join(
