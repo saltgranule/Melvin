@@ -932,6 +932,8 @@ class ModCog(
         channel="the channel to purge",
         amount="the amount of messages to purge, may be capped if messages are old",
     )
+    # once every 30 seconds per server, checked after permissions so non-mods can't use it up
+    @app_commands.checks.cooldown(1, 30, key=lambda interaction: interaction.guild_id)
     @app_commands.checks.has_permissions(manage_messages=True)
     async def purge(self, interaction: discord.Interaction, amount: app_commands.Range[int, 1, 1000], channel: discord.TextChannel | None = None) -> None:
         await interaction.response.defer(ephemeral=True)
