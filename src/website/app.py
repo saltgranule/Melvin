@@ -122,6 +122,7 @@ def inject_globals() -> dict:
         # called by the login page, which several routes render
         "bot_stats": get_bot_stats,
         "repo_meta": get_repo_meta,
+        "module_count": len(MODULES),
         "docs_search": get_docs_search,
         "module_search": get_module_search,
         "recent_articles": lambda: articles.all_articles()[:4],

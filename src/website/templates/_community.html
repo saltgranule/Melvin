@@ -3,7 +3,8 @@
 <div class="footer-community">
     <span class="footer-stats">
         {{ stats.guild_count }} {{ "guild" if stats.guild_count == 1 else "guilds" }},
-        {{ stats.member_count }} {{ "member" if stats.member_count == 1 else "members" }}
+        {{ stats.member_count }} {{ "member" if stats.member_count == 1 else "members" }},
+        {{ module_count }} {{ "module" if module_count == 1 else "modules" }}
     </span>
     {% if repo.contributors %}
     <div class="repo-contributors footer-contributors" role="group" aria-label="Contributors">
