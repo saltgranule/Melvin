@@ -9,9 +9,13 @@
     <meta name="color-scheme" content="light dark">
     <title>Melvin</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='media/logo/icon-16.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='media/logo/icon-32.png') }}">
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('static', filename='media/logo/icon-48.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: light)" href="{{ url_for('static', filename='media/logo/clear/favicon-black-16.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)" href="{{ url_for('static', filename='media/logo/clear/favicon-black-32.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" media="(prefers-color-scheme: light)" href="{{ url_for('static', filename='media/logo/clear/favicon-black-48.png') }}">
+
+    <link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)" href="{{ url_for('static', filename='media/logo/clear/favicon-white-16.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="{{ url_for('static', filename='media/logo/clear/favicon-white-32.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" media="(prefers-color-scheme: dark)" href="{{ url_for('static', filename='media/logo/clear/favicon-white-48.png') }}">
     <style>
         :root {
             --primary: {{ theme.primary }};
