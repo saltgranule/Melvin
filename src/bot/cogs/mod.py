@@ -926,15 +926,16 @@ class ModCog(
     async def config(self, interaction: discord.Interaction) -> None:
         await open_config(interaction, "mod")
 
+
     @app_commands.command(name="purge", description="purge a set integer of messages.")
     @app_commands.describe(
         channel="the channel to purge",
         amount="the amount of messages to purge, may be capped if messages are old",
     )
     @app_commands.checks.has_permissions(manage_messages=True)
-    async def purge(self, interaction: discord.Interaction, channel: discord.TextChannel, amount: app_commands.Range[int, 1, 1000]) -> None:
+    async def purge(self, interaction: discord.Interaction, amount: app_commands.Range[int, 1, 1000], channel: discord.TextChannel | None = None) -> None:
         await interaction.response.defer(ephemeral=True)
-
+        channel = channel or interaction.channel
         purged = await channel.purge(limit=amount, bulk=True)
 
         await _success(
