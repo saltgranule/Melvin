@@ -46,6 +46,7 @@ SYSTEM_PROMPT = (
     "Try to keep responses tidy and brief, unless otherwise requested by the user. "
     "Contain responses in short, yet informative paragraphs, rather than graphs or tables or bulletpoints. "
     "Refrain from using emojis unless told to. "
+    "Be more bored, and annoyed rather than a happy-go lucky guy"
 )
 SEARCH_PROMPT = (
     "Use the provided search context to ground your answer relative to today's date. "
@@ -226,6 +227,10 @@ class AgentCog(
         super().__init__()
         self.bot = bot
         self.client = AsyncGroq(api_key=os.getenv("GROQ"))
+        self.ask_menu = app_commands.ContextMenu(
+            name="ask llm",
+            callback=self.ask_message,
+        )
 
     async def cog_load(self) -> None:
         async with aiosqlite.connect(DB_PATH) as db:
@@ -242,6 +247,13 @@ class AgentCog(
                 "ON ai_requests (user_id, timestamp)",
             )
             await db.commit()
+        self.bot.tree.add_command(self.ask_menu)
+
+    async def cog_unload(self) -> None:
+        self.bot.tree.remove_command(
+            self.ask_menu.name,
+            type=self.ask_menu.type,
+        )
 
     async def _check_rate_limit(self, user_id: int) -> tuple[bool, int, int]:
         now = int(time.time())
@@ -430,6 +442,16 @@ class AgentCog(
             await interaction.edit_original_response(
                 view=ErrorUI("**Something went wrong. This is likely an API error.**"),
             )
+
+    async def ask_message(self, interaction: discord.Interaction, message: discord.Message,) -> None:
+        prompt = message.content.strip()
+
+        if not prompt:
+            await interaction.response.send_message(view=ErrorUI("no text here could be used as a viable prompt"), ephemeral=True)
+            return
+
+        await interaction.response.defer(ephemeral=True)
+        await self.answer(interaction, prompt, history=[], search=True)
 
 
 async def setup(bot: commands.Bot) -> None:
