@@ -7,3 +7,4 @@ python-dotenv
 markdown
 flask[async]
 groq
+pillow
