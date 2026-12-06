@@ -61,10 +61,7 @@
             </div>
         </details>
         <a href="/" class="navbar-brand">
-            <img src="{{ url_for('static', filename='media/logo/clear/favicon-white-32.png') }}"
-                 srcset="{{ url_for('static', filename='media/logo/clear/favicon-white-32.png') }} 1x,
-                         {{ url_for('static', filename='media/logo/clear/favicon-white-64.png') }} 2x"
-                 width="32" height="32" alt="navbar-logo" class="navbar-logo">
+            <span class="logo navbar-logo" role="img" aria-label="Melvin"></span>
         </a>
         <div class="navbar-links">
             <details class="nav-menu">
@@ -95,6 +92,7 @@
             </details>
         </div>
         <div class="navbar-actions">
+            {% block nav_search %}{% endblock %}
             <a href="{{ links.add }}" class="navbar-link">Add Melvin</a>
             {% if dashboard_user %}
             <details class="user-menu">

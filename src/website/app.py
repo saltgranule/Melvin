@@ -24,7 +24,6 @@ from core.globals import (
     PRIMARY,
     QUATERNARY,
     ROOT,
-    STICKY_NOTE,
 )
 from core.helpers.pages import render_markdown
 from core.module_registry import MODULES
@@ -123,13 +122,11 @@ def inject_globals() -> dict:
         # called by the login page, which several routes render
         "bot_stats": get_bot_stats,
         "repo_meta": get_repo_meta,
-        "shard_status": app.ensure_sync(get_shard_status),
         "docs_search": get_docs_search,
         "module_search": get_module_search,
         "recent_articles": lambda: articles.all_articles()[:4],
         "site_banner": site_banner.load(),
         "random_fox": random_fox,
-        "sticky_note": STICKY_NOTE,
     }
 
 

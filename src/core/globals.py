@@ -47,7 +47,6 @@ MELVIN_JOINED_BANNER = f"{WEBSITE_URL}/static/media/bot/joined.png"
 MELVIN_LEFT_BANNER = f"{WEBSITE_URL}/static/media/bot/left.png"
 
 # messages
-STICKY_NOTE = "Neurodivergence is the new Neurotypical"
 ERROR_MESSAGE = f"**Something went wrong with that. Please [join the support server]({INVITE_URL}) to report this issue.**"
 
 
