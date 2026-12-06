@@ -21,7 +21,7 @@ Nothing changes until you press **Apply**. Applying keeps the editor open, so yo
 
 ## Editing a live panel
 
-Right-click (or long-press on mobile) a panel message and choose **Edit reaction panel**. You can also run `/reactionroles edit`, giving either the panel ID from `/reactionroles list` or the message link.
+Run `/reactionroles edit`, giving either the panel ID from `/reactionroles list` or the message link.
 
 Applying changes updates the live message. Only the person who opened the editor can use it, and they need Manage Roles.
 

@@ -31,7 +31,7 @@ If the command user lacks Manage Server, or the command is used outside a guild,
 | Welcome | The `/welcome` commands, and welcome messages for new members. |
 | Thanks | The `/thanks` commands, and counting thanks in messages. |
 | AI | The `/ai` commands. |
-| Tools | The `/tool` commands, and the Decode message option. |
+| Tools | The `/tool` commands. |
 | Timezones | The `/timezone` commands. |
 | Info | The `/info` commands. |
 | Style | The `/style` commands, and applying Melvin's default style when it joins. |

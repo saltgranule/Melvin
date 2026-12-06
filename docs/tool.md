@@ -61,20 +61,6 @@ If the result is longer than 3900 characters, the command replies with `That res
 If the result is empty, for example when decoding only spaces, the command replies with `There's nothing to show.`
 Mentions in the result are suppressed, so decoded text will not ping users, roles, or everyone.
 
-## Decode message option
-Path: right-click a message, open `Apps`, then choose `Decode`
-Decode a message's text from another format, without copying it into a command.
-
-**Parameters**
-None. The option uses the text of the message it was opened on.
-
-**Behavior**
-If the message has no text, for example when it only contains an image or embed, the bot replies with an error message.
-Otherwise, the bot replies with a select menu listing the same formats as the decode command. The format is never guessed, so nothing is decoded until one is picked.
-Picking a format replaces the reply with the decoded result, or an error message if the text isn't valid for that format, following the same rules as the decode command. The select menu stays underneath, with the picked format selected, so another format can be tried straight away.
-All replies are ephemeral, meaning only the user who opened the option can see them. Mentions in the result are suppressed.
-The select menu stops responding after a few minutes. Opening the option on the message again shows a new one.
-
 ## /tool speak
 Speak through Melvin. Sends a message as the bot, with an optional attachment.
 
