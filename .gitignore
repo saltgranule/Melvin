@@ -9,6 +9,7 @@ __pycache__/
 
 # editors
 .idea/
+.vscode/
 
 # databases, uploaded images and files the bot writes for the website
 data/
