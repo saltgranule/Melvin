@@ -1,16 +1,21 @@
 {% extends "base.html" %}
+{% from "_perf.html" import perf_stats %}
 {% block body_class %} class="login-body"{% endblock %}
 {% block content %}
 <div class="login-page">
     <div class="login-cards">
         <section class="login-card login-panel">
-            <h1 class="login-title">Support Melvin</h1>
+            <h1 class="login-title">support melvin</h1>
             <p class="login-subtitle">
-                Hey, this is a temporary donation page setup to fund the ongoing electricity costs, and the copious
-                amounts of debt I'm in at university. This is a temporary donation page for now, to hopefully aid with
-                my struggle, I'll set something proper up when we grow a little more.
+                donating helps pay for the server hosting this project. Our longest uninterrupted uptime record was 71 days, feel free to chip in
             </p>
-            <p class="donations-signature">saltgranule</p>
+
+            {{ perf_stats([
+                {"label": "hosting", "value": "£6", "meta": "A month"},
+                {"label": "domain", "value": "£20", "meta": "A year"},
+                {"label": "supporters", "value": supporters | length, "meta": "So far"},
+            ]) }}
+            <p class="donations-total">roughly ~£90 a year upkeep</p>
 
             <div class="login-actions">
                 <a href="https://buymeacoffee.com/justmelvin" class="btn btn-primary">Buy me a coffee</a>
@@ -18,9 +23,25 @@
         </section>
 
         <div class="login-card login-art">
-            <img src="{{ url_for('static', filename='media/fox/fox-plush.png') }}" width="840" height="1493" alt="A fox plush sitting on a desk."
+            <img src="{{ url_for('static', filename='media/fox/Fox2.jpg') }}" width="5568" height="3712" alt="A red fox sitting in the snow."
                  class="login-art-image donations-image">
         </div>
     </div>
+
+    <section class="donations-supporters">
+        <h2 class="perf-title">supporters</h2>
+        {% if supporters %}
+        <ul class="donations-list">
+            {% for supporter in supporters %}
+            <li class="status-board status-board-info">
+                <span>{{ supporter.name }}</span>
+                <span class="perf-meta">{{ supporter.amount }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="perf-meta">n/a</p>
+        {% endif %}
+    </section>
 </div>
 {% endblock %}

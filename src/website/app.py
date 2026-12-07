@@ -52,6 +52,7 @@ DOCS_DIR = ROOT / "docs"
 FOX_DIR = ROOT / "src" / "website" / "static" / "media" / "fox"
 LEGAL_DIR = ROOT / "legal"
 BOT_STATS_FILE = DATA_DIR / "bot_stats.json"
+SUPPORTERS_FILE = DATA_DIR / "supporters.json"
 
 GITHUB_API = "https://api.github.com/repos/saltgranule/Melvin"
 HIDDEN_CONTRIBUTORS = {"replit-agent"}
@@ -269,9 +270,24 @@ def home() -> str:
 
 
 # routes (probably shouldve labelled this sooner)
+def get_supporters() -> list[dict[str, str]]:
+    try:
+        raw = json.loads(SUPPORTERS_FILE.read_text(encoding="utf-8"))
+        return [
+            {"name": str(entry["name"]), "amount": f"£{float(entry['amount']):,.2f}"}
+            for entry in raw
+        ]
+    except ValueError, OSError, KeyError, TypeError:
+        return []
+
+
 @app.route("/donations")
 def donations() -> str:
-    return render_template("donations.html", active="donations")
+    return render_template(
+        "donations.html",
+        active="donations",
+        supporters=get_supporters(),
+    )
 
 
 @app.route("/articles")
