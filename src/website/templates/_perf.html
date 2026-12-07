@@ -25,6 +25,18 @@
 </section>
 {%- endmacro %}
 
+{% macro perf_cards(stats) -%}
+<dl class="perf-stats perf-cards">
+    {% for stat in stats %}
+    <div class="status-board status-board-info">
+        <dt>{{ stat.label }}</dt>
+        <dd>{{ stat.value }}</dd>
+        {% if stat.meta %}<dd class="perf-meta">{{ stat.meta }}</dd>{% endif %}
+    </div>
+    {% endfor %}
+</dl>
+{%- endmacro %}
+
 {% macro perf_stats(stats) -%}
 <dl class="perf-stats">
     {% for stat in stats %}

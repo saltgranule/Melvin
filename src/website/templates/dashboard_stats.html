@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_sidebar.html" import help %}
 {% from "_banner.html" import banner %}
-{% from "_perf.html" import perf_chart, perf_stats %}
+{% from "_perf.html" import perf_chart, perf_cards %}
 {% block body_class %} class="docs-body"{% endblock %}
 {% block nav %}{% endblock %}
 {% block footer %}{% endblock %}
@@ -29,24 +29,26 @@
         {{ banner("misc", "Melvin counts totals for the whole server each hour, never who sent what or what was said.") }}
         {% endif %}
 
-        {{ perf_chart(
-            "Activity", "Last " ~ range_label,
-            "Messages and voice minutes over the last " ~ range_label ~ ", " ~ cards[0].value ~ " messages and " ~ cards[1].value ~ " voice minutes in total.",
-            activity.tooltip, width, height,
-            [{"name": "Voice minutes", "points": activity.voice, "key": "series-2"},
-             {"name": "Messages", "points": activity.messages, "key": "series-1"}],
-            start_label,
-        ) }}
-        {{ perf_stats(cards[:2]) }}
+        {{ perf_cards(cards) }}
 
-        {{ perf_chart(
-            "Members", "Last " ~ range_label,
-            "Member count over the last " ~ range_label ~ ", currently " ~ cards[2].value ~ ", " ~ cards[3].value ~ " over that time.",
-            members.tooltip, width, height,
-            [{"name": "Members", "points": members.points, "key": "series-1"}],
-            start_label,
-        ) }}
-        {{ perf_stats(cards[2:]) }}
+        <div class="perf-grid">
+            {{ perf_chart(
+                "Activity", "Last " ~ range_label,
+                "Messages and voice minutes over the last " ~ range_label ~ ", " ~ cards[0].value ~ " messages and " ~ cards[1].value ~ " voice minutes in total.",
+                activity.tooltip, width, height,
+                [{"name": "Voice minutes", "points": activity.voice, "key": "series-2"},
+                 {"name": "Messages", "points": activity.messages, "key": "series-1"}],
+                start_label,
+            ) }}
+
+            {{ perf_chart(
+                "Members", "Last " ~ range_label,
+                "Member count over the last " ~ range_label ~ ", currently " ~ cards[2].value ~ ", " ~ cards[3].value ~ " over that time.",
+                members.tooltip, width, height,
+                [{"name": "Members", "points": members.points, "key": "series-1"}],
+                start_label,
+            ) }}
+        </div>
 
         {{ help("Found a problem?", "This dashboard is still under development, please tell us about any errors on the support server.", links.invite, "Open the support server") }}
     </main>

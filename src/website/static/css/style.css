@@ -2942,6 +2942,39 @@ html body .docs-content h3 {
     margin-top: 12px;
 }
 
+.perf-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.perf-cards .status-board {
+    margin-top: 0;
+}
+
+.perf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.perf-grid .perf {
+    margin-top: 0;
+}
+
+@media (max-width: 900px) {
+    .perf-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .perf-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+}
+
 @media (max-width: 640px) {
     .perf-chart {
         height: 180px;
