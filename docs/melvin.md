@@ -49,3 +49,10 @@ A server's page has a sidebar for its settings. The Modules section has a switch
 The Server Stats section shows the server's messages, voice minutes, and members over the last 24 hours, 7 days, or 30 days. See the server stats documentation for how they're counted.
 Before saving a change, the dashboard checks with Discord that you still have Manage Server in that server. If you've lost it, or Discord can't be reached, nothing is saved and the page says why.
 Your server list is refreshed from Discord every couple of minutes, so losing Manage Server in a server removes it from your list shortly after.
+
+## Donations page
+The donations page shows what it costs to keep Melvin running, and a list of supporters with how much each has given.
+Supporters are kept in `data/supporters.json`, a list of entries with a `name` and an `amount` in GBP. The file can be edited by hand, and the page reads it on every visit, so changes show up straight away.
+New donations are added automatically through a Buy Me a Coffee webhook at `/webhooks/bmac`. Each request is checked against the signing secret in `BMAC_SECRET`, and anything that doesn't match is turned away.
+A donation is added to the supporter with the same name, ignoring capitals, or as a new supporter if there isn't one. Supporters who donate privately are listed as Someone. A refunded donation is taken back off, and a supporter refunded back to nothing is removed. Donations in currencies other than GBP, and test events sent from the Buy Me a Coffee dashboard, aren't counted.
+Donations that have already been counted are kept in `data/bmac_payments.json`, so a donation sent twice is only counted once. If `data/supporters.json` isn't valid JSON, the webhook leaves it alone and asks Buy Me a Coffee to try again later.

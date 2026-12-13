@@ -28,7 +28,7 @@ from core.globals import (
 from core.helpers.pages import render_markdown
 from core.module_registry import MODULES
 from core.status import get_metrics_status, get_shard_status, summarize_status
-from website import dashboard
+from website import bmac, dashboard
 
 load_dotenv()
 log = logging.getLogger(__name__)
@@ -47,6 +47,7 @@ app.config.update(
     MAX_CONTENT_LENGTH=9 * 1024 * 1024,
 )
 app.register_blueprint(dashboard.bp)
+app.register_blueprint(bmac.bp)
 
 DOCS_DIR = ROOT / "docs"
 FOX_DIR = ROOT / "src" / "website" / "static" / "media" / "fox"
